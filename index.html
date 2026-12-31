@@ -39,6 +39,9 @@ ol{margin:0;padding-left:22px;text-align:left;display:grid;gap:4px}
 body.peg{background:var(--pink)}body.fin{background:var(--ink);color:#fff}body.fin .go{background:var(--bg);color:var(--ink)}body.fin .plain{color:#fff}
 #me{font-size:19px}
 .lang{display:flex;justify-content:center;gap:8px}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+#rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}#rows li{display:grid;grid-template-columns:34px minmax(0,1fr) auto 44px;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:6px 6px 6px 14px;text-align:left}
+#rows li:first-child{background:var(--ink);color:#fff}#rows b{font:400 24px/1.1 "Lilita One",Impact,sans-serif}#rows span{overflow-wrap:anywhere}#rows small{display:block;font-size:14px}#rows button{background:none;padding:0;min-height:44px;font-size:22px}
+#bf{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px;align-items:end}#bf button{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="c" viewBox="0 0 200 230" overflow="visible">
 <path d="M70 44Q88 26 104-14q18 38 30 54-32 14-64 4z" fill="#ff3d7f"/><path d="M104-14q18 38 30 54-10 5-20 7Q116 20 104-14z" fill="#b81d56"/><circle cx="104" cy="-14" r="11" fill="#fff"/>
@@ -55,14 +58,17 @@ body.peg{background:var(--pink)}body.fin{background:var(--ink);color:#fff}body.f
 <div class="lab"><span>Quiz</span><div id="themes"></div></div>
 <div class="lab"><span data-t="st">Vi starter klokken</span><div class="time"><button id="less" aria-label="Et minut tidligere">−</button><span id="at" aria-live="polite"></span><button id="more" aria-label="Et minut senere">+</button></div></div>
 <p class="code"><span data-t="cd">Alle skal have dette kodeord</span><b id="code"></b></p>
-<div class="end"><button class="go" id="join" data-t="join">Jeg er med</button></div></section>
+<div class="end"><button class="go" id="join" data-t="join">Jeg er med</button><button class="plain sb" data-t="sb">Scoreboard</button></div></section>
 <section id="wait" hidden><p id="wt" style="margin-top:3vh"></p><p class="big" id="wc"></p><p class="code"><span data-t="cd2">Tjek, at alle har samme kodeord</span><b id="code2"></b></p>
 <ol><li data-t="r1">Svar rigtigt. Jo hurtigere, jo flere point.</li><li data-t="r2">Når skærmen bliver pink, peger alle på én person på samme tid.</li><li data-t="r3">Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.</li></ol>
 <div class="end"><button class="plain leave" data-t="back">Vælg om</button></div></section>
 <section id="q" hidden><svg class="clock" viewBox="0 -28 200 262" aria-hidden="true"><use href="#c" width="200" height="230"/><path id="hand" d="M100 130V70" stroke="#ff3d7f" stroke-width="8" stroke-linecap="round"/></svg>
 <h2 id="qt"></h2><div class="end"><p id="msg" aria-live="polite"></p><div id="ans"></div></div></section>
 <section id="peg" hidden><h1 style="margin-top:6vh" data-t="pe">Peg på en!</h1><h2 id="pt"></h2><p class="big" id="pc"></p><p id="ph"></p><div class="end"><button class="go" id="pb">Flest pegede på mig: 300 point</button></div></section>
-<section id="final" hidden><h2 style="margin-top:8vh" id="ft"></h2><p class="big" id="fc"></p><p id="fm" style="font-size:20px"></p><p id="me"></p><div class="end"><button class="go" id="again" data-t="again" hidden>Ny quiz</button></div></section>
+<section id="final" hidden><h2 style="margin-top:8vh" id="ft"></h2><p class="big" id="fc"></p><p id="fm" style="font-size:20px"></p><p id="me"></p><div class="end"><button class="go" id="again" data-t="again" hidden>Ny quiz</button><button class="sb" id="sbf" data-t="sb" hidden>Scoreboard</button></div></section>
+<section id="board" hidden><h1 data-t="sb">Scoreboard</h1><p data-t="bi"></p><ol id="rows"></ol><p id="bm" aria-live="polite"></p>
+<form id="bf"><label for="bn"><span data-t="bn"></span><input id="bn" maxlength="18" autocomplete="off" list="bl"></label><label for="bp"><span data-t="bp"></span><input id="bp" inputmode="numeric" autocomplete="off" maxlength="6"></label><datalist id="bl"></datalist><button class="go" data-t="ba"></button></form>
+<div class="end"><div class="two"><button class="plain" id="bu" data-t="bu"></button><button class="plain" id="bz"></button></div><button id="bc" data-t="bc"></button></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -97,9 +103,9 @@ nl:[['Gekke feiten',[
 ['Kinderen tegen volwassenen',[
 ['Wat wordt natter naarmate het meer droogt?','Een handdoek','Een steen','Een vis','Een föhn'],['Wat heeft tanden, maar kan niet bijten?','Een kam','Een haai','Een baby','Een vampier'],['Hoeveel maanden hebben 28 dagen?','Alle 12','1','2','Geen'],['Wat weegt het meest?','Ze wegen evenveel','Een kilo stenen','Een kilo veren','Een kilo lood'],['Je haalt nummer 2 in tijdens een race. Op welke plek lig je nu?','Nummer 2','Nummer 1','Nummer 3','Laatste'],['Hoeveel poten heeft een spin?','8','6','10','100'],['Wat heeft een hals, maar geen hoofd?','Een fles','Een giraf','Een zwaan','Een dirigent'],['Hoe heet het groene monster dat ontploft in Minecraft?','Creeper','Zombie','Enderman','Pikachu'],['Wat wordt een kikkervisje later?','Een kikker','Een vis','Een hagedis','Een slang'],['Wat kun je wel vatten, maar niet gooien?','Een kou','Een bal','Een vis','Een frisbee']],
 ['Wie is het grootste kind?','Wie is altijd de sleutels kwijt?','Wie zou een lachwedstrijd winnen?']]]};
-const XX={da:{title:'Årets sidste quiz',intro:'Alle spiller på hver sin telefon. Vælg den samme quiz og det samme tidspunkt, så følges I ad.',yn:'Dit navn',ph:'Skriv dit navn',st:'Vi starter klokken',cd:'Alle skal have dette kodeord',cd2:'Tjek, at alle har samme kodeord',join:'Jeg er med',r1:'Svar rigtigt. Jo hurtigere, jo flere point.',r2:'Når skærmen bliver pink, peger alle på én person på samme tid.',r3:'Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.',back:'Vælg om',re:'Start forfra',sure:'Tryk igen',pe:'Peg på en!',again:'Ny quiz',less:'Et minut tidligere',more:'Et minut senere',anon:'Mystisk gæst',pts:'point',
+const XX={da:{title:'Årets sidste quiz',intro:'Alle spiller på hver sin telefon. Vælg den samme quiz og det samme tidspunkt, så følges I ad.',yn:'Dit navn',ph:'Skriv dit navn',st:'Vi starter klokken',cd:'Alle skal have dette kodeord',cd2:'Tjek, at alle har samme kodeord',join:'Jeg er med',r1:'Svar rigtigt. Jo hurtigere, jo flere point.',r2:'Når skærmen bliver pink, peger alle på én person på samme tid.',r3:'Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.',back:'Vælg om',sb:'Scoreboard',bi:'Brug kun én telefon til regnskabet. Skriv alles point ind efter hver quiz, så lægges de sammen.',bn:'Navn',bp:'Point',ba:'Læg point til',bu:'Fortryd',bz:'Nulstil',bc:'Tilbage',be:'Ingen point endnu.',bx:'Skriv et navn og et tal fra 0 til 10.900.',bd:(n,p)=>`${n} fik ${p} point.`,br:n=>n==1?'1 quiz':n+' quizzer',rm:'Fjern',re:'Start forfra',sure:'Tryk igen',pe:'Peg på en!',again:'Ny quiz',less:'Et minut tidligere',more:'Et minut senere',anon:'Mystisk gæst',pts:'point',
 wt:(n,q,k)=>`${n}, quizzen ${q} starter kl. ${k} om`,qn:n=>`Spørgsmål ${n} af 10`,ok:p=>`Rigtigt! Du får ${p} point.`,bad:'Forkert. Ingen point denne gang.',late:'Du nåede ikke at svare.',lock:'Svaret er låst. Hold masken!',pn:n=>`Pegerunde ${n} af 3`,go:'PEG!',w1:'Peg først, når tallet er væk.',w2:'Den, flest peger på, får point.',got:'300 point til dig',pb:'Flest pegede på mig: 300 point',fin:'Finale',f1:'Læg telefonerne på bordet',f2:'Den telefon, der springer først, har vundet.',f3:'Hvem springer først?',bang:'BANG!',f4:'point. Sprang din telefon først, er du Årets nytårsmester!',f5:n=>`${n} af 10 rigtige. Er I i tvivl, vinder den med flest point.`},
-nl:{title:'De laatste quiz van het jaar',intro:'Iedereen speelt op de eigen telefoon. Kies dezelfde quiz en dezelfde tijd, dan spelen jullie gelijk op.',yn:'Je naam',ph:'Vul je naam in',st:'We beginnen om',cd:'Iedereen moet dit codewoord hebben',cd2:'Controleer of iedereen hetzelfde codewoord heeft',join:'Ik doe mee',r1:'Geef het goede antwoord. Hoe sneller, hoe meer punten.',r2:'Wordt het scherm roze? Dan wijst iedereen tegelijk één persoon aan.',r3:'Aan het eind tellen alle telefoons af. De eerste die knalt, heeft gewonnen.',back:'Opnieuw kiezen',re:'Opnieuw',sure:'Nog een keer',pe:'Wijs iemand aan!',again:'Nieuwe quiz',less:'Een minuut eerder',more:'Een minuut later',anon:'Mysterieuze gast',pts:'punten',
+nl:{title:'De laatste quiz van het jaar',intro:'Iedereen speelt op de eigen telefoon. Kies dezelfde quiz en dezelfde tijd, dan spelen jullie gelijk op.',yn:'Je naam',ph:'Vul je naam in',st:'We beginnen om',cd:'Iedereen moet dit codewoord hebben',cd2:'Controleer of iedereen hetzelfde codewoord heeft',join:'Ik doe mee',r1:'Geef het goede antwoord. Hoe sneller, hoe meer punten.',r2:'Wordt het scherm roze? Dan wijst iedereen tegelijk één persoon aan.',r3:'Aan het eind tellen alle telefoons af. De eerste die knalt, heeft gewonnen.',back:'Opnieuw kiezen',sb:'Scorebord',bi:'Houd de stand op één telefoon bij. Vul na elke quiz de punten van iedereen in, dan worden ze opgeteld.',bn:'Naam',bp:'Punten',ba:'Punten toevoegen',bu:'Ongedaan maken',bz:'Wissen',bc:'Terug',be:'Nog geen punten.',bx:'Vul een naam in en een getal van 0 tot 10.900.',bd:(n,p)=>`${n} kreeg ${p} punten.`,br:n=>n==1?'1 quiz':n+' quizzen',rm:'Verwijder',re:'Opnieuw',sure:'Nog een keer',pe:'Wijs iemand aan!',again:'Nieuwe quiz',less:'Een minuut eerder',more:'Een minuut later',anon:'Mysterieuze gast',pts:'punten',
 wt:(n,q,k)=>`${n}, de quiz ${q} begint om ${k} uur, over`,qn:n=>`Vraag ${n} van 10`,ok:p=>`Goed! Je krijgt ${p} punten.`,bad:'Fout. Deze keer geen punten.',late:'Je was te laat met antwoorden.',lock:'Je antwoord staat vast. Niets verklappen!',pn:n=>`Aanwijsronde ${n} van 3`,go:'WIJS!',w1:'Wijs pas als het getal weg is.',w2:'Wie het vaakst wordt aangewezen, krijgt punten.',got:'300 punten voor jou',pb:'Ik werd het vaakst aangewezen: 300 punten',fin:'Finale',f1:'Leg de telefoons op tafel',f2:'De telefoon die als eerste knalt, heeft gewonnen.',f3:'Wie knalt als eerste?',bang:'KNAL!',f4:'punten. Knalde jouw telefoon als eerste? Dan ben jij de nieuwjaarskampioen!',f5:n=>`${n} van de 10 goed. Bij twijfel wint wie de meeste punten heeft.`}};
 let T=TT.da,X=XX.da;
 const Q=15,R=6,P=18,FIN=5,DOWN=28,MAX=11200;
@@ -118,13 +124,20 @@ const cv=$('fx'),cx=cv.getContext('2d');let bits=[],raf=0;
 function burst(n){const w=cv.width=innerWidth,h=cv.height=innerHeight,C=['#ff3d7f','#6fdcec','#ffd21f','#fff','#ff9a4d'];for(let i=0;i<n;i++)bits.push({x:w/2,y:h*.45,a:Math.random()*6.3,v:4+Math.random()*13,c:C[i%5],l:1,s:6+Math.random()*8});
 bits.forEach(b=>{b.vx=Math.cos(b.a)*b.v;b.vy=Math.sin(b.a)*b.v-3});if(calm){bits=[];return}if(!raf)raf=requestAnimationFrame(fly)}
 function fly(){cx.clearRect(0,0,cv.width,cv.height);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.22;b.l-=.008;cx.fillStyle=b.c;cx.fillRect(b.x,b.y,b.s,b.s*.6)}bits=bits.filter(b=>b.l>0);raf=bits.length?requestAnimationFrame(fly):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
-let sure=0;function view(s,c=''){$('re').hidden=s!='q'&&s!='peg'&&s!='final';for(const i of ['home','wait','q','peg','final'])$(i).hidden=i!=s;document.body.className=c;scrollTo(0,0)}
+let sure=0,wipe=0,open=false,B={rows:[],prev:null,last:0};
+try{Object.assign(B,JSON.parse(localStorage.getItem('aarsboard')||'{}'))}catch{}
+const keep=()=>{try{localStorage.setItem('aarsboard',JSON.stringify(B))}catch{}};
+function change(f){B.prev=JSON.stringify([B.rows,B.last]);f();keep();rows()}
+function give(n,p){const r=B.rows.find(x=>x.n.toLowerCase()==n.toLowerCase());if(r){r.p+=p;r.q++}else B.rows.push({n,p,q:1})}
+function rows(){const a=[...B.rows].sort((x,y)=>y.p-x.p);$('rows').replaceChildren(...a.map(x=>{const l=document.createElement('li'),k=document.createElement('b'),n=document.createElement('span'),m=document.createElement('small'),p=document.createElement('b'),d=document.createElement('button');k.textContent=1+a.filter(y=>y.p>x.p).length;n.textContent=x.n;m.textContent=X.br(x.q);n.append(m);p.textContent=fmt(x.p);d.textContent='×';d.setAttribute('aria-label',X.rm+' '+x.n);d.onclick=()=>{change(()=>B.rows=B.rows.filter(y=>y!=x));put('bm','')};l.append(k,n,p,d);return l}));
+$('bl').replaceChildren(...a.map(x=>{const o=document.createElement('option');o.value=x.n;return o}));$('bu').disabled=!B.prev;$('bu').style.opacity=B.prev?1:.4;if(!a.length)put('bm',X.be)}
+function view(s,c=''){$('re').hidden=s!='q'&&s!='peg'&&s!='final';for(const i of ['home','wait','q','peg','final','board'])$(i).hidden=i!=s;document.body.className=c;scrollTo(0,0)}
 function put(i,t){if($(i).textContent!==String(t))$(i).textContent=t}
 function setup(){[...$('themes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==S.th));put('at',hm(S.at));put('code',code())}
 function paintAns(done){const x=S.a[q.i];$('ans').className=done?'done':x?'pick':'';[...$('ans').children].forEach((b,j)=>{b.disabled=done||!!x;b.className=(x&&x.j==j?'mine ':'')+(done&&q.o[j].ok?'ok':'')})}
 let q=null,lock;
 async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch{}}
-function loop(){const now=Date.now();put('re',now<sure?X.sure:X.re);
+function loop(){const now=Date.now();put('re',now<sure?X.sure:X.re);put('bz',now<wipe?X.sure:X.bz);if(open){if(key!='board'){key='board';view('board');put('l','');put('r','');rows()}return}
 if(!S.on){if(key!='home'){key='home';view('home');$('name').value=S.name;put('l','');put('r','')}if(S.at*M<now+15000){S.at=soon()}setup();return}
 const t=now/1000-S.at*60;
 if(t<0){if(key!='wait'){key='wait';view('wait');put('code2',code())}put('wt',X.wt(S.name,T[S.th][0],hm(S.at)));const s=Math.ceil(-t);put('wc',s>59?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s);put('l','');put('r','');return}
@@ -137,10 +150,10 @@ else{const k='p'+st.i;if(key!=k){key=k;view('peg','peg');put('pt',T[S.th][2][st.
 const w=Math.ceil(7-d);put('pc',w>0?w:X.go);put('ph',w>0?X.w1:X.w2);const got=S.pg[st.i];$('pb').disabled=w>0||!!got;$('pb').style.opacity=w>0?.35:1;put('pb',got?X.got:X.pb)}
 return}
 const f=t-e0,me=pts();
-if(f<FIN){if(key!='f0'){key='f0';view('final','fin');$('again').hidden=true;put('l',X.fin);put('ft',X.f1);put('fm',X.f2);put('me','')}put('fc',Math.ceil(FIN-f));return}
+if(f<FIN){if(key!='f0'){key='f0';$('sbf').hidden=true;view('final','fin');$('again').hidden=true;put('l',X.fin);put('ft',X.f1);put('fm',X.f2);put('me','')}put('fc',Math.ceil(FIN-f));return}
 const c=Math.max(0,MAX*(1-(f-FIN)/DOWN));put('r','');put('l',X.fin);
-if(c>me){if(key!='f1'){key='f1';view('final','fin');$('again').hidden=true;put('ft',X.f3);put('fm','');put('me','')}put('fc',fmt(c))}
-else if(key!='f2'){key='f2';view('final','fin');put('ft',X.bang+' '+S.name);put('fc',fmt(me));put('fm',X.f4);put('me',X.f5(Object.values(S.a).filter(x=>x.p).length));$('again').hidden=false;if(f<FIN+DOWN+5)burst(220);try{navigator.vibrate?.(600)}catch{}}}
+if(c>me){if(key!='f1'){key='f1';$('sbf').hidden=true;view('final','fin');$('again').hidden=true;put('ft',X.f3);put('fm','');put('me','')}put('fc',fmt(c))}
+else if(key!='f2'){key='f2';view('final','fin');put('ft',X.bang+' '+S.name);put('fc',fmt(me));put('fm',X.f4);put('me',X.f5(Object.values(S.a).filter(x=>x.p).length));$('again').hidden=$('sbf').hidden=false;if(f<FIN+DOWN+5)burst(220);try{navigator.vibrate?.(600)}catch{}}}
 function answer(j){const d=Date.now()/1000-S.at*60-q.t;if(S.a[q.i]||d>=Q||d<0)return;S.a[q.i]={j,p:q.o[j].ok?Math.round(500+500*(1-d/Q)):0};save();paintAns(false);put('msg',X.lock)}
 const chips=()=>$('themes').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.onclick=()=>{S.th=i;setup();save()};return b}));
 function lang(l){S.lang=l;T=TT[l];X=XX[l];document.documentElement.lang=l;document.title=X.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=X[e.dataset.t]);$('name').placeholder=X.ph;$('less').setAttribute('aria-label',X.less);$('more').setAttribute('aria-label',X.more);for(const i of ['da','nl'])$(i).setAttribute('aria-pressed',i==l);chips();key='';q=null}
@@ -148,6 +161,11 @@ for(const i of ['da','nl'])$(i).onclick=()=>{lang(i);save();loop()};
 $('more').onclick=()=>{S.at++;setup()};$('less').onclick=()=>{if((S.at-1)*M>Date.now()+15000)S.at--;setup()};
 $('name').oninput=e=>{S.name=e.target.value;save()};
 $('join').onclick=()=>{S.name=S.name.trim()||X.anon;S.on=true;S.a={};S.pg={};q=null;save();wake();loop()};
+document.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{open=true;put('bm','');if(S.on&&key=='f2'&&B.last!=S.at){change(()=>{give(S.name,pts());B.last=S.at});put('bm',X.bd(S.name,fmt(pts())))}loop()});
+$('bc').onclick=()=>{open=false;key='';loop()};
+$('bf').onsubmit=e=>{e.preventDefault();const n=$('bn').value.trim(),v=$('bp').value.replace(/[.\s]/g,'');if(!n||!/^\d+$/.test(v)||+v>10900){put('bm',X.bx);return}change(()=>give(n,+v));put('bm',X.bd(n,fmt(+v)));$('bn').value=$('bp').value='';$('bn').focus()};
+$('bu').onclick=()=>{if(B.prev){[B.rows,B.last]=JSON.parse(B.prev);B.prev=null;keep();put('bm','');rows()}};
+$('bz').onclick=()=>{if(Date.now()<wipe){wipe=0;change(()=>B.rows=[])}else wipe=Date.now()+3000;loop()};
 $('re').onclick=()=>{if(Date.now()<sure){sure=0;leave()}else{sure=Date.now()+3000;loop()}};
 const leave=()=>{S.on=false;S.at=soon();save();lock?.release?.();loop()};document.querySelector('.leave').onclick=leave;$('again').onclick=leave;
 $('pb').onclick=()=>{const i=+key.slice(1);if(key[0]=='p'&&!S.pg[i]){S.pg[i]=300;save();loop()}};
