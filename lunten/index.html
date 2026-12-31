@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Lunten brænder</title>
+<meta name="claude:search" content="Dansk nytårsleg til én telefon, som sendes rundt om bordet. Sig et svar i kategorien, tryk Videre og giv telefonen videre, før raketten springer. Tre liv, sjove udfordringer og en vinder. Mørkerød nattehimmel med stor raket, tage og fyrværkeri. Ligner varm kartoffel, bomben og Tick Tack Boom.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#3b0a22;--ink:#fff1ea;--dim:#e7b9bd;--red:#ff4b3a;--ice:#bff3ea;--deep:#250515}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{min-height:100%;max-width:560px;margin:auto;padding:14px 18px 22px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);min-height:44px}
+h1,h2,.name{font-family:"Titan One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,10vw,50px)}h2{font-size:clamp(25px,7vw,36px)}.name{font-size:clamp(34px,10vw,52px);color:var(--ice)}
+p{margin:0}section{flex:1;display:flex;flex-direction:column;gap:14px;text-align:center}
+.end{margin-top:auto;display:grid;gap:10px}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:8px 14px}
+button{cursor:pointer;background:#6b1a3b;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--red);color:#2a0410;font:400 23px/1.1 "Titan One",Impact,sans-serif;min-height:72px;border-radius:20px;box-shadow:0 6px 0 #a8202a}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #a8202a}
+#cat{padding-top:14px}#pass{min-height:112px;font-size:34px;touch-action:manipulation}
+.plain{background:none;text-decoration:underline;text-underline-offset:4px;color:var(--dim)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+input,select{background:var(--deep);width:100%;font-size:17px}input::placeholder{color:#c08d99}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#names{display:grid;gap:8px}label{text-align:left;font-size:15px;color:var(--dim)}
+.rocket{display:block;margin:auto;width:auto;max-width:100%;overflow:visible}
+#setup .rocket{height:clamp(150px,27vh,240px)}#ready .rocket{height:clamp(150px,30vh,300px)}#burn .rocket{height:clamp(170px,36vh,360px)}
+.lit{animation:sh var(--sp,.3s) linear infinite}
+.spark{visibility:hidden}.lit .spark{visibility:visible;animation:fl .16s steps(2) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sh{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes fl{0%{transform:scale(.75)}100%{transform:scale(1.2) rotate(40deg)}}
+#score{list-style:none;margin:0;padding:8px 16px;background:var(--deep);border-radius:16px;text-align:left}
+#score li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0}
+#score svg{width:66px;height:20px;flex:none}#score .out{color:#b98593;text-decoration:line-through}
+.card{background:var(--ink);color:#3b0a22;border-radius:22px;padding:22px 20px;font-size:20px;font-weight:600;line-height:1.3}
+.card b{display:block;font-size:15px;color:#a8202a;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<svg id="sky" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0619"/><stop offset="1" stop-color="#8a1f3d"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/><g id="stars" fill="#ffd9d0"></g>
+<path fill="#74193a" d="M0 860l60-40 60 40v-60h50v40l70-50 60 50V700l12-14V600l14-50 14 50v86l12 14v140l80-46 70 46v-70h60v50l60-40 70 40v-50l70-44 38 30V1000H0z"/>
+<path fill="#4a0e29" d="M0 930l70-60 70 60v-40l60-44 70 54v30l70-58 80 58v-40h26v-34h26v34l60 40 70-60 80 60v-34l60-46 58 40V1000H0z"/>
+<g id="win" fill="#ffc9a8"></g></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="r" viewBox="0 0 200 400" overflow="visible">
+<path d="M121 200h10v196h-10z" fill="#d99b6c"/><path d="M127 200h4v196h-4z" fill="#a4623f"/>
+<path d="M88 276c0 34-34 26-30 54 3 20 24 16 22 34" fill="none" stroke="#ffe3d3" stroke-width="6" stroke-linecap="round"/>
+<path d="M50 112h90v150q-45 18-90 0z" fill="#ff4b3a"/><path d="M50 150l90-34v36l-90 34zM50 214l90-34v36l-90 34z" fill="#fff1ea"/>
+<path d="M112 112h28v150q-13 6-28 9z" fill="#7c0f2c" opacity=".38"/><path d="M58 116h9v146l-9-2z" fill="#fff" opacity=".35"/>
+<path d="M36 116Q62 78 95 6q33 72 59 110-59 22-118 0z" fill="#bff3ea"/><path d="M95 6q33 72 59 110-19 7-39 9Q114 60 95 6z" fill="#5fb5b3"/>
+<path d="M74 264q21 6 42 0l-5 14H79z" fill="#7c0f2c"/></symbol>
+<symbol id="s" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z"/></symbol></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<header><span id="count"></span><button id="snd" aria-pressed="true">Lyd til</button></header>
+<section id="setup"><svg class="rocket" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/></svg>
+<h1>Lunten brænder</h1><p>Sig et svar, tryk Videre, og ræk telefonen til den næste. Den, der sidder med raketten, når den springer, mister liv.</p>
+<div id="names"></div><button id="add">Tilføj spiller</button>
+<label for="len">Luntens længde<select id="len"><option value="0">Kort: 12 til 25 sekunder</option><option value="1" selected>Mellem: 20 til 45 sekunder</option><option value="2">Lang: 35 til 70 sekunder</option></select></label>
+<div class="end"><button class="go" id="start">Start legen</button></div></section>
+<section id="ready" hidden><svg class="rocket" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/></svg>
+<div><p>Giv telefonen til</p><p class="name" id="who"></p></div><ul id="score"></ul>
+<div class="end"><button class="go" id="light">Tænd lunten</button><div class="two"><button class="plain" id="undo">Fortryd sidste</button><button class="plain" id="quit">Stop legen</button></div></div></section>
+<section id="burn" hidden><h2 id="cat"></h2><svg class="rocket" id="rk" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/><g class="spark"><path fill="#ffe66b" d="M80 334l7 20 20-9-9 20 20 7-20 7 9 20-20-9-7 20-7-20-20 9 9-20-20-7 20-7-9-20 20 9z"/><circle cx="80" cy="372" r="9" fill="#fff"/></g></svg>
+<p class="name" id="now" aria-live="polite"></p><div class="end"><button class="go" id="pass">Videre!</button><button class="plain" id="skip">Ny kategori</button></div></section>
+<section id="boom" hidden><h1 style="margin-top:9vh">BANG!</h1><p>Raketten sprang hos</p><p class="name" id="vic"></p><p class="card"><b>Udfordring</b><span id="dare"></span></p>
+<div class="end"><button class="go" id="did">Klaret: mist 1 liv</button><button id="no">Spring over: mist 2 liv</button><button class="plain" id="other">Træk en anden udfordring</button></div></section>
+<section id="won" hidden><h1 style="margin-top:14vh">Årets nytårsmester</h1><p class="name" id="champ"></p><p class="card" id="speech"></p><div class="end"><button class="go" id="again">Spil igen</button><button id="edit">Ret spillere</button></div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CATS=['Ting på et nytårsbord','Nytårsforsætter, ingen holder','Noget, der siger bang','Ting, man fortryder 1. januar','Danske byer','Noget, der glimter','Ting i en dansk kagebod','Kendte danskere','Noget, man råber kl. 00','Desserter','Ting, der er røde','Lande i Europa','Undskyldninger for at gå tidligt hjem','Noget, man taber bag sofaen','Danske sange','Ting, der lugter','Noget, man gør i badet','Film, alle har set','Dyr, der er bange for fyrværkeri','Ting, man låner og aldrig giver tilbage','Pizzafyld','Noget i en håndtaske','Ord, der rimer på hat','Drengenavne med M','Pigenavne med A','Sportsgrene','Ting, der er dyrere end sidste år','Noget, din mor altid siger','Superhelte','Ting, man ikke må sige til en svigermor','Slik','Noget, der er koldt','Danske øer','Ting, man glemmer at pakke','Lyde, en bil kan lave','Tv-programmer','Ting med hjul','Grøntsager','Noget, man kan danse til','Ting, der sker i 2027 (gæt løs)'];
+const DARES=['Hold en nytårstale på 20 sekunder som dronning eller konge.','Tal med sportskommentator-stemme, indtil raketten springer igen.','Efterlign en raket fra lunte til brag. Med lyd.','Giv alle ved bordet et ærligt kompliment.','Syng omkvædet af en sang. De andre vælger hvilken.','Fortæl årets pinligste øjeblik.','Dans i 15 sekunder uden musik.','Lav et nytårsforsæt til personen til venstre for dig.','Vis dit bedste selfie-ansigt, og hold det i 10 sekunder.','Sig alfabetet baglæns fra J.','Lad de andre stille dig ét spørgsmål. Svar ærligt.','Hop ned fra en usynlig stol, som om klokken lige slog 12.','Efterlign en ved bordet, til nogen gætter hvem.','Spå, hvordan 2027 går for personen til højre for dig.','Find på et rim om værten.','Tal kun i spørgsmål, indtil næste runde slutter.','Vis det sidste billede på din telefon, eller beskriv det.','Sælg din serviet til bordet, som var den luksus.','Gå catwalk hen til døren og tilbage.','Fortæl en vittighed. Griner ingen, så fortæl en til.','Nævn tre ting, du er stolt af fra 2026.','Hvisk alt, du siger, indtil raketten springer igen.','Lav en tryllekunst. Den behøver ikke virke.','Gør et dyr efter, som de andre vælger.','Hent et glas vand til den, der ønsker det.','Skål for noget helt almindeligt i dette rum.'];
+const SPEECH=['Må dit nye år have lang lunte og korte køer.','Ingen fingre brændt, kun de andres stolthed.','Titlen gælder, til klokken slår 12 næste år.'];
+const LEN=[[12,25],[20,45],[35,70]];
+let S={s:'setup',names:['','','',''],len:1,snd:true,p:[],cur:0,cat:'',dare:'',prev:null,bag:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lunte')||'{}'))}catch{}
+let left=0,total=1,last=0,tickAt=0,tapAt=0,ac,raf=0;
+const save=()=>{try{localStorage.setItem('lunte',JSON.stringify(S))}catch{}};
+const draw=(k,a)=>{let b=S.bag[k];if(!b||!b.length)b=S.bag[k]=a.map((_,i)=>i).sort(()=>Math.random()-.5);return a[b.pop()]||a[0]};
+const nm=i=>S.p[i].n,alive=()=>S.p.filter(x=>x.l>0).length;
+const next=i=>{do i=(i+1)%S.p.length;while(S.p[i].l<1);return i};
+function audio(){try{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume().catch(()=>{})}catch{}}
+function beep(f,d,v){if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
+function bang(){if(!S.snd||!ac)return;const n=ac.sampleRate*1.3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;f.type='lowpass';f.frequency.value=900;s.connect(f).connect(ac.destination);s.start()}
+const cv=$('fx'),cx=cv.getContext('2d');let bits=[];
+function burst(n){const w=cv.width=innerWidth,h=cv.height=innerHeight,C=['#ff4b3a','#bff3ea','#ffe66b','#fff1ea','#ff9bb0'];
+for(let k=0;k<n;k++){const x=rnd(.12,.88)*w,y=rnd(.08,.5)*h,c=C[k%5],m=rnd(3,6.5);for(let i=0;i<54;i++){const a=i/54*6.283,v=m*(i%2?1:.6);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,l:1,d:calm?0:k*16})}}
+if(calm){bits.forEach(b=>{b.x+=b.vx*16;b.y+=b.vy*16;b.l=.8});paint();bits=[];setTimeout(()=>cx.clearRect(0,0,w,h),1500)}else if(!raf)raf=requestAnimationFrame(fly)}
+function paint(){cx.clearRect(0,0,cv.width,cv.height);cx.lineWidth=3;cx.lineCap='round';for(const b of bits)if(b.d<=0){cx.globalAlpha=Math.max(0,b.l);cx.strokeStyle=b.c;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-b.vx*3,b.y-b.vy*3);cx.stroke()}cx.globalAlpha=1}
+function fly(){for(const b of bits){if(b.d>0){b.d--;continue}b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.06;b.l-=.014}bits=bits.filter(b=>b.l>0);paint();raf=bits.length?requestAnimationFrame(fly):0}
+function names(){const box=$('names');box.replaceChildren(...S.names.map((n,i)=>{const r=document.createElement('div');r.className='row';const e=document.createElement('input'),x=document.createElement('button');e.id='n'+i;e.value=n;e.maxLength=18;e.placeholder='Spiller '+(i+1);e.setAttribute('aria-label','Navn på spiller '+(i+1));e.autocomplete='off';e.oninput=()=>{S.names[i]=e.value;save()};x.textContent='×';x.setAttribute('aria-label','Fjern spiller '+(i+1));x.disabled=S.names.length<3;x.onclick=()=>{S.names.splice(i,1);names();save()};r.append(e,x);return r}));$('add').disabled=S.names.length>11}
+function show(s){S.s=s;for(const i of ['setup','ready','burn','boom','won'])$(i).hidden=i!=s;
+$('snd').textContent=S.snd?'Lyd til':'Lyd fra';$('snd').setAttribute('aria-pressed',S.snd);
+if(s=='setup'){names();$('len').value=S.len}
+if(s=='ready'){$('who').textContent=nm(S.cur);$('undo').disabled=!S.prev;$('score').replaceChildren(...S.p.map(p=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=p.n;if(p.l<1)a.className='out';l.append(a);l.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 66 20" role="img" aria-label="${p.l} liv">${[0,1,2].map(i=>`<use href="#s" x="${i*23}" width="20" height="20" fill="${i<p.l?'#ffe66b':'#5a1733'}"/>`).join('')}</svg>`);return l}))}
+if(s=='burn'){$('cat').textContent=S.cat;$('now').textContent=nm(S.cur)}
+if(s=='boom'){$('vic').textContent=nm(S.cur);$('dare').textContent=S.dare}
+if(s=='won'){$('champ').textContent=S.p.find(p=>p.l>0).n;$('speech').textContent=S.speech}
+$('rk').classList.toggle('lit',s=='burn');scrollTo(0,0);save()}
+function begin(){S.p=S.names.map((n,i)=>({n:n.trim()||'Spiller '+(i+1),l:3}));S.cur=Math.floor(Math.random()*S.p.length);S.prev=null;show('ready')}
+function tick(){if(S.s!='burn')return;const t=performance.now(),d=Math.min(.3,(t-last)/1000);last=t;left-=d;tickAt-=d;
+if(left<=0){S.dare=draw('d',DARES);show('boom');for(const i of ['did','no','other'])$(i).disabled=true;setTimeout(()=>{for(const i of ['did','no','other'])$(i).disabled=false},1000);bang();burst(4);try{navigator.vibrate?.(500)}catch{}return}
+if(tickAt<=0){const k=left/total;tickAt=k>.5?.8:k>.2?.5:.28;beep(k>.2?620:820,.06,.07);$('rk').style.setProperty('--sp',(.12+k*.3).toFixed(2)+'s')}
+setTimeout(tick,50)}
+function lose(n){S.prev={p:S.p.map(x=>({...x})),cur:S.cur};S.p[S.cur].l=Math.max(0,S.p[S.cur].l-n);if(alive()<2){S.speech=SPEECH[Math.floor(Math.random()*3)];show('won');bang();burst(9);return}if(S.p[S.cur].l<1)S.cur=next(S.cur);show('ready')}
+$('snd').onclick=()=>{S.snd=!S.snd;audio();$('snd').textContent=S.snd?'Lyd til':'Lyd fra';$('snd').setAttribute('aria-pressed',S.snd);save()};
+$('add').onclick=()=>{S.names.push('');names();save();$('n'+(S.names.length-1)).focus()};
+$('len').onchange=e=>{S.len=+e.target.value;save()};
+$('start').onclick=$('again').onclick=()=>{audio();begin()};
+$('light').onclick=()=>{audio();S.cat=draw('c',CATS);const[a,b]=LEN[S.len];left=total=rnd(a,b);last=performance.now();tickAt=0;tapAt=last;show('burn');tick()};
+$('pass').onclick=()=>{const t=performance.now();if(t-tapAt<450)return;tapAt=t;S.cur=next(S.cur);$('now').textContent=nm(S.cur);beep(1100,.09,.08);save()};
+$('skip').onclick=()=>{S.cat=draw('c',CATS);$('cat').textContent=S.cat;save()};
+$('did').onclick=()=>lose(1);$('no').onclick=()=>lose(2);$('other').onclick=()=>{S.dare=draw('d',DARES);$('dare').textContent=S.dare;save()};
+$('undo').onclick=()=>{if(S.prev){S.p=S.prev.p;S.cur=S.prev.cur;S.prev=null;show('ready')}};
+$('quit').onclick=$('edit').onclick=()=>show('setup');
+let year=new Date().getFullYear();
+function clock(){const n=new Date(),y=n.getFullYear();if(y>year){year=y;if(S.s!='burn'){audio();bang();burst(12)}}
+let t;if(n.getMonth()==0&&n.getDate()==1)t='Godt nytår '+y+'!';else{const s=Math.ceil((new Date(y+1,0,1)-n)/1000),h=Math.floor(s/3600),p=v=>String(v).padStart(2,'0');t=h>48?Math.floor(h/24)+' dage til nytår':h+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+' til nytår'}$('count').textContent=t}
+clock();setInterval(clock,1000);
+$('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${i*197%800}" cy="${i*131%640}" r="${1+i%3*.7}"/>`).join('');
+$('win').innerHTML=[[60,905],[80,905],[190,890],[330,905],[420,880],[560,915],[650,900],[730,895]].map(([x,y])=>`<path d="M${x} ${y}h11v16h-11z"/>`).join('');
+const boot=d=>{if(d&&d.s)Object.assign(S,d);show(S.s=='burn'?'ready':S.s)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}</script></body></html>
