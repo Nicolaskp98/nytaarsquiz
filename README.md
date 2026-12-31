@@ -1,6 +1,6 @@
 # Nytårsspil
 
-To danske festspil, der kører i browseren uden login.
+To festspil på dansk og hollandsk, der kører i browseren uden login.
 
 - **Årets sidste quiz** (`index.html`): alle spiller på hver sin telefon. Vælg samme quiz og samme starttid.
 - **Lunten brænder** (`lunten/`): send én telefon rundt, før raketten springer.

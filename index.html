@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8"><title>Årets sidste quiz</title>
-<meta name="claude:search" content="Dansk festquiz til nytår, hvor alle spiller på hver sin telefon uden login. Alle vælger samme quiz og starttid, og uret viser de samme spørgsmål samtidig. Ti spørgsmål, tre peg på en ven-runder og en fælles nedtælling, hvor vinderens telefon springer først. Gul flade og et ur med festhat. Ligner Kahoot og pubquiz.">
+<meta name="claude:search" content="Festquiz til nytår på dansk og hollandsk, hvor alle spiller på hver sin telefon uden login. Alle vælger samme quiz og starttid, og uret viser de samme spørgsmål samtidig. Ti spørgsmål, tre peg på en ven-runder og en fælles nedtælling, hvor vinderens telefon springer først. Gul flade og et ur med festhat. Ligner Kahoot og pubquiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -38,6 +38,7 @@ ol{margin:0;padding-left:22px;text-align:left;display:grid;gap:4px}
 #msg{min-height:50px;font-weight:800;font-size:19px}
 body.peg{background:var(--pink)}body.fin{background:var(--ink);color:#fff}body.fin .go{background:var(--bg);color:var(--ink)}body.fin .plain{color:#fff}
 #me{font-size:19px}
+.lang{display:flex;justify-content:center;gap:8px}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="c" viewBox="0 0 200 230" overflow="visible">
 <path d="M70 44Q88 26 104-14q18 38 30 54-32 14-64 4z" fill="#ff3d7f"/><path d="M104-14q18 38 30 54-10 5-20 7Q116 20 104-14z" fill="#b81d56"/><circle cx="104" cy="-14" r="11" fill="#fff"/>
@@ -48,24 +49,25 @@ body.peg{background:var(--pink)}body.fin{background:var(--ink);color:#fff}body.f
 <canvas id="fx" aria-hidden="true"></canvas>
 <main><header><span id="l"></span><span id="r"></span></header>
 <section id="home"><svg class="clock" viewBox="0 -28 200 262" aria-hidden="true"><use href="#c" width="200" height="230"/><path d="M100 130V78M100 130L84 94" stroke="#ff3d7f" stroke-width="8" stroke-linecap="round"/></svg>
-<h1>Årets sidste quiz</h1><p>Alle spiller på hver sin telefon. Vælg den samme quiz og det samme tidspunkt, så følges I ad.</p>
-<label for="name">Dit navn<input id="name" maxlength="18" autocomplete="off" placeholder="Skriv dit navn"></label>
+<div class="lang" role="group" aria-label="Sprog / Taal"><button id="da" lang="da">Dansk</button><button id="nl" lang="nl">Nederlands</button></div>
+<h1 data-t="title">Årets sidste quiz</h1><p data-t="intro">Alle spiller på hver sin telefon. Vælg den samme quiz og det samme tidspunkt, så følges I ad.</p>
+<label for="name"><span data-t="yn">Dit navn</span><input id="name" maxlength="18" autocomplete="off" placeholder="Skriv dit navn"></label>
 <div class="lab"><span>Quiz</span><div id="themes"></div></div>
-<div class="lab"><span>Vi starter klokken</span><div class="time"><button id="less" aria-label="Et minut tidligere">−</button><span id="at" aria-live="polite"></span><button id="more" aria-label="Et minut senere">+</button></div></div>
-<p class="code">Alle skal have dette kodeord<b id="code"></b></p>
-<div class="end"><button class="go" id="join">Jeg er med</button></div></section>
-<section id="wait" hidden><p id="wt" style="margin-top:3vh"></p><p class="big" id="wc"></p><p class="code">Tjek, at alle har samme kodeord<b id="code2"></b></p>
-<ol><li>Svar rigtigt. Jo hurtigere, jo flere point.</li><li>Når skærmen bliver pink, peger alle på én person på samme tid.</li><li>Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.</li></ol>
-<div class="end"><button class="plain leave">Vælg om</button></div></section>
+<div class="lab"><span data-t="st">Vi starter klokken</span><div class="time"><button id="less" aria-label="Et minut tidligere">−</button><span id="at" aria-live="polite"></span><button id="more" aria-label="Et minut senere">+</button></div></div>
+<p class="code"><span data-t="cd">Alle skal have dette kodeord</span><b id="code"></b></p>
+<div class="end"><button class="go" id="join" data-t="join">Jeg er med</button></div></section>
+<section id="wait" hidden><p id="wt" style="margin-top:3vh"></p><p class="big" id="wc"></p><p class="code"><span data-t="cd2">Tjek, at alle har samme kodeord</span><b id="code2"></b></p>
+<ol><li data-t="r1">Svar rigtigt. Jo hurtigere, jo flere point.</li><li data-t="r2">Når skærmen bliver pink, peger alle på én person på samme tid.</li><li data-t="r3">Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.</li></ol>
+<div class="end"><button class="plain leave" data-t="back">Vælg om</button></div></section>
 <section id="q" hidden><svg class="clock" viewBox="0 -28 200 262" aria-hidden="true"><use href="#c" width="200" height="230"/><path id="hand" d="M100 130V70" stroke="#ff3d7f" stroke-width="8" stroke-linecap="round"/></svg>
 <h2 id="qt"></h2><div class="end"><p id="msg" aria-live="polite"></p><div id="ans"></div></div></section>
-<section id="peg" hidden><h1 style="margin-top:6vh">Peg på en!</h1><h2 id="pt"></h2><p class="big" id="pc"></p><p id="ph"></p><div class="end"><button class="go" id="pb">Flest pegede på mig: 300 point</button></div></section>
-<section id="final" hidden><h2 style="margin-top:8vh" id="ft"></h2><p class="big" id="fc"></p><p id="fm" style="font-size:20px"></p><p id="me"></p><div class="end"><button class="go" id="again" hidden>Ny quiz</button></div></section>
+<section id="peg" hidden><h1 style="margin-top:6vh" data-t="pe">Peg på en!</h1><h2 id="pt"></h2><p class="big" id="pc"></p><p id="ph"></p><div class="end"><button class="go" id="pb">Flest pegede på mig: 300 point</button></div></section>
+<section id="final" hidden><h2 style="margin-top:8vh" id="ft"></h2><p class="big" id="fc"></p><p id="fm" style="font-size:20px"></p><p id="me"></p><div class="end"><button class="go" id="again" data-t="again" hidden>Ny quiz</button></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Første svar er det rigtige; svarene blandes ens på alle telefoner.
-const T=[['Skøre fakta',[
+const TT={da:[['Skøre fakta',[
 ['Hvor mange hjerter har en blæksprutte?','3','1','8','2'],['Hvad er en banan ifølge botanikken?','Et bær','En nød','En rodfrugt','En blomst'],['Hvilken form har en wombats lort?','Terninger','Spiraler','Kugler','Stjerner'],['Hvilken farve er isbjørnens hud under pelsen?','Sort','Hvid','Lyserød','Blå'],['På hvilken planet er et døgn længere end et år?','Venus','Mars','Jupiter','Neptun'],['Hvilket dyr kan ikke hoppe?','Elefanten','Katten','Geden','Kaninen'],['Hvilken mad kan holde sig i tusinder af år?','Honning','Smør','Rugbrød','Leverpostej'],['Hvad er Skotlands nationaldyr?','Enhjørningen','Fåret','Uhyret i Loch Ness','Hjorten'],['Hvad smager sommerfugle med?','Fødderne','Vingerne','Øjnene','Bagdelen'],['Hvad er menneskets største organ?','Huden','Leveren','Hjernen','Lungerne']],
 ['Hvem ville klare sig dårligst på en øde ø?','Hvem har googlet det mærkeligste i år?','Hvem kunne overtales til at spise en græshoppe?']],
 ['Nytår',[
@@ -79,7 +81,27 @@ const T=[['Skøre fakta',[
 ['Hvem synger højest i badet?','Hvem græder lettest til film?','Hvem ville overleve kortest i en gyserfilm?']],
 ['Børn mod voksne',[
 ['Hvad bliver mere vådt, jo mere det tørrer?','Et håndklæde','En sten','En fisk','En hårtørrer'],['Hvad har tænder, men kan ikke bide?','En kam','En haj','En baby','En vampyr'],['Hvor mange måneder har 28 dage?','Alle 12','1','2','Ingen'],['Hvad vejer mest?','De vejer lige meget','Et kilo sten','Et kilo fjer','Et kilo bly'],['Du overhaler nummer 2 i et løb. Hvilken plads har du nu?','Nummer 2','Nummer 1','Nummer 3','Sidst'],['Hvor mange ben har en edderkop?','8','6','10','100'],['Hvad har en hals, men intet hoved?','En flaske','En giraf','En svane','En dirigent'],['Hvad hedder det grønne monster, der springer i luften i Minecraft?','Creeper','Zombie','Enderman','Pikachu'],['Hvad bliver en haletudse til?','En frø','En fisk','Et firben','En slange'],['Hvad kan man fange, men ikke kaste?','En forkølelse','En bold','En fisk','En frisbee']],
-['Hvem er det største legebarn?','Hvem taber altid sine nøgler?','Hvem ville vinde en grinekonkurrence?']]];
+['Hvem er det største legebarn?','Hvem taber altid sine nøgler?','Hvem ville vinde en grinekonkurrence?']]],
+nl:[['Gekke feiten',[
+['Hoeveel harten heeft een octopus?','3','1','8','2'],['Wat is een banaan volgens de plantkunde?','Een bes','Een noot','Een wortel','Een bloem'],['Welke vorm heeft de poep van een wombat?','Blokjes','Spiralen','Bolletjes','Sterren'],['Welke kleur heeft de huid van een ijsbeer onder de vacht?','Zwart','Wit','Roze','Blauw'],['Op welke planeet duurt een dag langer dan een jaar?','Venus','Mars','Jupiter','Neptunus'],['Welk dier kan niet springen?','De olifant','De kat','De geit','Het konijn'],['Welk eten blijft duizenden jaren goed?','Honing','Boter','Roggebrood','Leverpastei'],['Wat is het nationale dier van Schotland?','De eenhoorn','Het schaap','Het monster van Loch Ness','Het hert'],['Waarmee proeven vlinders?','Hun poten','Hun vleugels','Hun ogen','Hun achterwerk'],['Wat is het grootste orgaan van de mens?','De huid','De lever','De hersenen','De longen']],
+['Wie zou het slechtst overleven op een onbewoond eiland?','Wie heeft dit jaar het raarste gegoogeld?','Wie zou je kunnen overhalen een sprinkhaan te eten?']],
+['Nieuwjaar',[
+['Wie kan als eerste gelukkig nieuwjaar zeggen?','Kiribati','Denemarken','De VS','Japan'],['Waarover struikelt de butler in Dinner for One?','Een tijgervel','Een krukje','Een kat','Miss Sophie'],['Hoe heet de jarige in Dinner for One?','Miss Sophie','Miss Marple','Miss Daisy','Miss Piggy'],['Waarvan eten Spanjaarden er 12 om middernacht?','Druiven','Olijven','Oesters','Churros'],['Welke klokken luiden het nieuwe jaar in op de Deense tv?','Stadhuis van Kopenhagen','Dom van Ribe','Tivoli','Kasteel Kronborg'],['Waarvan is de Deense kransekage vooral gemaakt?','Marsepein','Tarwemeel','Aardappelmeel','Kokos'],['Waar komt Auld Lang Syne vandaan?','Schotland','Ierland','De VS','Noorwegen'],['In de nieuwjaarstoespraak van welk jaar kondigde de Deense koningin Margrethe haar aftreden aan?','2023','2021','2022','2024'],['Wat zakt er naar beneden op Times Square met oud en nieuw?','Een bal','Een anker','Een ster','De burgemeester'],['Hoeveel seconden zitten er in een etmaal?','86.400','3.600','24.000','1.000.000']],
+['Wie valt vanavond als eerste in slaap?','Wie houdt goede voornemens het kortst vol?','Wie danst het wildst na middernacht?']],
+['Denemarken',[
+['Wat is het hoogste natuurlijke punt van Denemarken?','Møllehøj','Himmelbjerget','Yding Skovhøj','De Grote Beltbrug'],['Van welke Deense woorden komt de naam LEGO?','Leg godt','Let gods','Lege og','Lene og Gorm'],['Waar werd Hans Christian Andersen geboren?','Odense','Kopenhagen','Helsingør','Svendborg'],['Welk van deze eilanden is het grootst?','Seeland','Funen','Lolland','Bornholm'],['Waar viel de Deense vlag volgens de legende uit de hemel?','Estland','Zweden','Dybbøl','Herning'],['Wat werd in 2014 gekozen tot nationaal gerecht van Denemarken?','Gebakken buikspek','Smørrebrød','Gehaktballen','Shoarma'],['Wanneer won Denemarken het EK voetbal bij de mannen?','1992','1984','1998','2004'],['Met welk land kreeg het Deense koninkrijk in 2022 een landgrens?','Canada','Noorwegen','IJsland','Polen'],['Waar staat het hoofdkantoor van LEGO?','Billund','Vejle','Aarhus','Kolding'],['Waarover loop je omhoog in de Ronde Toren in Kopenhagen?','Een spiraalvormige helling','Een roltrap','Een ladder','500 treden']],
+['Wie gedraagt zich in het buitenland het meest als een toerist?','Wie zegt het vaakst dat het tocht?','Wie gaat als laatste naar huis na een feest?']],
+['Film en muziek',[
+['Wie is de baas van de Deense filmbende Olsen Banden?','Egon','Benny','Kjeld','Børge'],['In welke stad speelt de Deense tv-serie Matador?','Korsbæk','Skagen','Ribe','Duckstad'],['Wie scoorde een hit met Barbie Girl?','Aqua','Toy-Box','Spice Girls','Medina'],['Waar gaat de familie heen zonder Kevin in de eerste Home Alone?','Parijs','Londen','New York','Rome'],['Wat is de beste vriend van Shrek?','Een ezel','Een draak','Een hond','Een koekman'],['Wie speelde Jack in Titanic?','Leonardo DiCaprio','Brad Pitt','Tom Cruise','Johnny Depp'],['Met welk lied won ABBA het Songfestival?','Waterloo','Mamma Mia','Dancing Queen','Fernando'],['Hoe heet de uil van Harry Potter?','Hedwig','Dobby','Schurfie','Hagrid'],['Wie won in 2013 het Songfestival voor Denemarken?','Emmelie de Forest','Rasmus Seebach','Basim','Burhan G'],['Waarin woont SpongeBob?','Een ananas','Een schoen','Een steen','Een kreeftenval']],
+['Wie zingt het hardst onder de douche?','Wie huilt het snelst bij een film?','Wie zou het kortst overleven in een horrorfilm?']],
+['Kinderen tegen volwassenen',[
+['Wat wordt natter naarmate het meer droogt?','Een handdoek','Een steen','Een vis','Een föhn'],['Wat heeft tanden, maar kan niet bijten?','Een kam','Een haai','Een baby','Een vampier'],['Hoeveel maanden hebben 28 dagen?','Alle 12','1','2','Geen'],['Wat weegt het meest?','Ze wegen evenveel','Een kilo stenen','Een kilo veren','Een kilo lood'],['Je haalt nummer 2 in tijdens een race. Op welke plek lig je nu?','Nummer 2','Nummer 1','Nummer 3','Laatste'],['Hoeveel poten heeft een spin?','8','6','10','100'],['Wat heeft een hals, maar geen hoofd?','Een fles','Een giraf','Een zwaan','Een dirigent'],['Hoe heet het groene monster dat ontploft in Minecraft?','Creeper','Zombie','Enderman','Pikachu'],['Wat wordt een kikkervisje later?','Een kikker','Een vis','Een hagedis','Een slang'],['Wat kun je wel vatten, maar niet gooien?','Een kou','Een bal','Een vis','Een frisbee']],
+['Wie is het grootste kind?','Wie is altijd de sleutels kwijt?','Wie zou een lachwedstrijd winnen?']]]};
+const XX={da:{title:'Årets sidste quiz',intro:'Alle spiller på hver sin telefon. Vælg den samme quiz og det samme tidspunkt, så følges I ad.',yn:'Dit navn',ph:'Skriv dit navn',st:'Vi starter klokken',cd:'Alle skal have dette kodeord',cd2:'Tjek, at alle har samme kodeord',join:'Jeg er med',r1:'Svar rigtigt. Jo hurtigere, jo flere point.',r2:'Når skærmen bliver pink, peger alle på én person på samme tid.',r3:'Til sidst tæller alle telefoner ned. Den første, der springer, har vundet.',back:'Vælg om',pe:'Peg på en!',again:'Ny quiz',less:'Et minut tidligere',more:'Et minut senere',anon:'Mystisk gæst',pts:'point',
+wt:(n,q,k)=>`${n}, quizzen ${q} starter kl. ${k} om`,qn:n=>`Spørgsmål ${n} af 10`,ok:p=>`Rigtigt! Du får ${p} point.`,bad:'Forkert. Ingen point denne gang.',late:'Du nåede ikke at svare.',lock:'Svaret er låst. Hold masken!',pn:n=>`Pegerunde ${n} af 3`,go:'PEG!',w1:'Peg først, når tallet er væk.',w2:'Den, flest peger på, får point.',got:'300 point til dig',pb:'Flest pegede på mig: 300 point',fin:'Finale',f1:'Læg telefonerne på bordet',f2:'Den telefon, der springer først, har vundet.',f3:'Hvem springer først?',bang:'BANG!',f4:'point. Sprang din telefon først, er du Årets nytårsmester!',f5:n=>`${n} af 10 rigtige. Er I i tvivl, vinder den med flest point.`},
+nl:{title:'De laatste quiz van het jaar',intro:'Iedereen speelt op de eigen telefoon. Kies dezelfde quiz en dezelfde tijd, dan spelen jullie gelijk op.',yn:'Je naam',ph:'Vul je naam in',st:'We beginnen om',cd:'Iedereen moet dit codewoord hebben',cd2:'Controleer of iedereen hetzelfde codewoord heeft',join:'Ik doe mee',r1:'Geef het goede antwoord. Hoe sneller, hoe meer punten.',r2:'Wordt het scherm roze? Dan wijst iedereen tegelijk één persoon aan.',r3:'Aan het eind tellen alle telefoons af. De eerste die knalt, heeft gewonnen.',back:'Opnieuw kiezen',pe:'Wijs iemand aan!',again:'Nieuwe quiz',less:'Een minuut eerder',more:'Een minuut later',anon:'Mysterieuze gast',pts:'punten',
+wt:(n,q,k)=>`${n}, de quiz ${q} begint om ${k} uur, over`,qn:n=>`Vraag ${n} van 10`,ok:p=>`Goed! Je krijgt ${p} punten.`,bad:'Fout. Deze keer geen punten.',late:'Je was te laat met antwoorden.',lock:'Je antwoord staat vast. Niets verklappen!',pn:n=>`Aanwijsronde ${n} van 3`,go:'WIJS!',w1:'Wijs pas als het getal weg is.',w2:'Wie het vaakst wordt aangewezen, krijgt punten.',got:'300 punten voor jou',pb:'Ik werd het vaakst aangewezen: 300 punten',fin:'Finale',f1:'Leg de telefoons op tafel',f2:'De telefoon die als eerste knalt, heeft gewonnen.',f3:'Wie knalt als eerste?',bang:'KNAL!',f4:'punten. Knalde jouw telefoon als eerste? Dan ben jij de nieuwjaarskampioen!',f5:n=>`${n} van de 10 goed. Bij twijfel wint wie de meeste punten heeft.`}};
+let T=TT.da,X=XX.da;
 const Q=15,R=6,P=18,FIN=5,DOWN=28,MAX=11200;
 const steps=[];let e0=0;for(let i=0;i<10;i++){steps.push({k:'q',i,t:e0});e0+=Q+R;if(i%3==2){steps.push({k:'p',i:(i-2)/3,t:e0});e0+=P}}
 const W1=['Glad','Sur','Vild','Søvnig','Rød','Skør','Hurtig','Flad','Rig','Doven'],W2=['torsk','tiger','raket','agurk','bamse','hummer','pingvin','sofa','svigermor','kartoffel','robot'];
@@ -105,28 +127,30 @@ async function wake(){try{lock=await navigator.wakeLock?.request('screen')}catch
 function loop(){const now=Date.now();
 if(!S.on){if(key!='home'){key='home';view('home');$('name').value=S.name;put('l','');put('r','')}if(S.at*M<now+15000){S.at=soon()}setup();return}
 const t=now/1000-S.at*60;
-if(t<0){if(key!='wait'){key='wait';view('wait');put('code2',code())}put('wt',S.name+', quizzen '+T[S.th][0]+' starter kl. '+hm(S.at)+' om');const s=Math.ceil(-t);put('wc',s>59?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s);put('l','');put('r','');return}
-put('r',fmt(pts())+' point');
+if(t<0){if(key!='wait'){key='wait';view('wait');put('code2',code())}put('wt',X.wt(S.name,T[S.th][0],hm(S.at)));const s=Math.ceil(-t);put('wc',s>59?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):s);put('l','');put('r','');return}
+put('r',fmt(pts())+' '+X.pts);
 if(t<e0){const st=steps.findLast?steps.findLast(x=>x.t<=t):steps.filter(x=>x.t<=t).pop(),d=t-st.t;
 if(st.k=='q'){const done=d>=Q,k='q'+st.i+done;if(key!=k){if(!q||q.i!=st.i||key.slice(0,2)!='q'+st.i){view('q');q={i:st.i,o:opts(st.i),t:st.t};put('qt',T[S.th][1][st.i][0]);
-$('ans').replaceChildren(...q.o.map((o,j)=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>answer(j);return b}))}key=k;put('l','Spørgsmål '+(st.i+1)+' af 10');paintAns(done);const x=S.a[st.i];put('msg',done?(x?(x.p?'Rigtigt! Du får '+fmt(x.p)+' point.':'Forkert. Ingen point denne gang.'):'Du nåede ikke at svare.'):x?'Svaret er låst. Hold masken!':'');if(done&&x?.p)burst(50)}
+$('ans').replaceChildren(...q.o.map((o,j)=>{const b=document.createElement('button');b.textContent=o.t;b.onclick=()=>answer(j);return b}))}key=k;put('l',X.qn(st.i+1));paintAns(done);const x=S.a[st.i];put('msg',done?(x?(x.p?X.ok(fmt(x.p)):X.bad):X.late):x?X.lock:'');if(done&&x?.p)burst(50)}
 $('hand').setAttribute('transform','rotate('+Math.min(1,d/Q)*360+' 100 130)')}
-else{const k='p'+st.i;if(key!=k){key=k;view('peg','peg');put('pt',T[S.th][2][st.i]);put('l','Pegerunde '+(st.i+1)+' af 3')}
-const w=Math.ceil(7-d);put('pc',w>0?w:'PEG!');put('ph',w>0?'Peg først, når tallet er væk.':'Den, flest peger på, får point.');const got=S.pg[st.i];$('pb').disabled=w>0||!!got;$('pb').style.opacity=w>0?.35:1;put('pb',got?'300 point til dig':'Flest pegede på mig: 300 point')}
+else{const k='p'+st.i;if(key!=k){key=k;view('peg','peg');put('pt',T[S.th][2][st.i]);put('l',X.pn(st.i+1))}
+const w=Math.ceil(7-d);put('pc',w>0?w:X.go);put('ph',w>0?X.w1:X.w2);const got=S.pg[st.i];$('pb').disabled=w>0||!!got;$('pb').style.opacity=w>0?.35:1;put('pb',got?X.got:X.pb)}
 return}
 const f=t-e0,me=pts();
-if(f<FIN){if(key!='f0'){key='f0';view('final','fin');$('again').hidden=true;put('l','Finale');put('ft','Læg telefonerne på bordet');put('fm','Den telefon, der springer først, har vundet.');put('me','')}put('fc',Math.ceil(FIN-f));return}
-const c=Math.max(0,MAX*(1-(f-FIN)/DOWN));put('r','');put('l','Finale');
-if(c>me){if(key!='f1'){key='f1';view('final','fin');$('again').hidden=true;put('ft','Hvem springer først?');put('fm','');put('me','')}put('fc',fmt(c))}
-else if(key!='f2'){key='f2';view('final','fin');put('ft','BANG! '+S.name);put('fc',fmt(me));put('fm','point. Sprang din telefon først, er du Årets nytårsmester!');put('me',Object.values(S.a).filter(x=>x.p).length+' af 10 rigtige. Er I i tvivl, vinder den med flest point.');$('again').hidden=false;if(f<FIN+DOWN+5)burst(220);try{navigator.vibrate?.(600)}catch{}}}
-function answer(j){const d=Date.now()/1000-S.at*60-q.t;if(S.a[q.i]||d>=Q||d<0)return;S.a[q.i]={j,p:q.o[j].ok?Math.round(500+500*(1-d/Q)):0};save();paintAns(false);put('msg','Svaret er låst. Hold masken!')}
-$('themes').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.onclick=()=>{S.th=i;setup();save()};return b}));
+if(f<FIN){if(key!='f0'){key='f0';view('final','fin');$('again').hidden=true;put('l',X.fin);put('ft',X.f1);put('fm',X.f2);put('me','')}put('fc',Math.ceil(FIN-f));return}
+const c=Math.max(0,MAX*(1-(f-FIN)/DOWN));put('r','');put('l',X.fin);
+if(c>me){if(key!='f1'){key='f1';view('final','fin');$('again').hidden=true;put('ft',X.f3);put('fm','');put('me','')}put('fc',fmt(c))}
+else if(key!='f2'){key='f2';view('final','fin');put('ft',X.bang+' '+S.name);put('fc',fmt(me));put('fm',X.f4);put('me',X.f5(Object.values(S.a).filter(x=>x.p).length));$('again').hidden=false;if(f<FIN+DOWN+5)burst(220);try{navigator.vibrate?.(600)}catch{}}}
+function answer(j){const d=Date.now()/1000-S.at*60-q.t;if(S.a[q.i]||d>=Q||d<0)return;S.a[q.i]={j,p:q.o[j].ok?Math.round(500+500*(1-d/Q)):0};save();paintAns(false);put('msg',X.lock)}
+const chips=()=>$('themes').replaceChildren(...T.map((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.onclick=()=>{S.th=i;setup();save()};return b}));
+function lang(l){S.lang=l;T=TT[l];X=XX[l];document.documentElement.lang=l;document.title=X.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=X[e.dataset.t]);$('name').placeholder=X.ph;$('less').setAttribute('aria-label',X.less);$('more').setAttribute('aria-label',X.more);for(const i of ['da','nl'])$(i).setAttribute('aria-pressed',i==l);chips();key='';q=null}
+for(const i of ['da','nl'])$(i).onclick=()=>{lang(i);save();loop()};
 $('more').onclick=()=>{S.at++;setup()};$('less').onclick=()=>{if((S.at-1)*M>Date.now()+15000)S.at--;setup()};
 $('name').oninput=e=>{S.name=e.target.value;save()};
-$('join').onclick=()=>{S.name=S.name.trim()||'Mystisk gæst';S.on=true;S.a={};S.pg={};q=null;save();wake();loop()};
+$('join').onclick=()=>{S.name=S.name.trim()||X.anon;S.on=true;S.a={};S.pg={};q=null;save();wake();loop()};
 const leave=()=>{S.on=false;S.at=soon();save();lock?.release?.();loop()};document.querySelector('.leave').onclick=leave;$('again').onclick=leave;
 $('pb').onclick=()=>{const i=+key.slice(1);if(key[0]=='p'&&!S.pg[i]){S.pg[i]=300;save();loop()}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.on)wake()});
-const boot=d=>{if(d&&d.name!=null)Object.assign(S,d);if(S.on&&Date.now()/1000-S.at*60>e0+3600)S.on=false;loop();setInterval(loop,100)};
+const boot=d=>{if(d&&d.name!=null)Object.assign(S,d);if(S.on&&Date.now()/1000-S.at*60>e0+3600)S.on=false;lang(XX[S.lang]?S.lang:/^nl/i.test(navigator.language)?'nl':'da');loop();setInterval(loop,100)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }</script></body></html>

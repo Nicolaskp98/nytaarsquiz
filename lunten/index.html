@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="da"><head><meta charset="utf-8"><title>Lunten brænder</title>
-<meta name="claude:search" content="Dansk nytårsleg til én telefon, som sendes rundt om bordet. Sig et svar i kategorien, tryk Videre og giv telefonen videre, før raketten springer. Tre liv, sjove udfordringer og en vinder. Mørkerød nattehimmel med stor raket, tage og fyrværkeri. Ligner varm kartoffel, bomben og Tick Tack Boom.">
+<meta name="claude:search" content="Nytårsleg på dansk og hollandsk til én telefon, som sendes rundt om bordet. Sig et svar i kategorien, tryk Videre og giv telefonen videre, før raketten springer. Tre liv, sjove udfordringer og en vinder. Mørkerød nattehimmel med stor raket, tage og fyrværkeri. Ligner varm kartoffel, bomben og Tick Tack Boom.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -41,6 +41,7 @@ input,select{background:var(--deep);width:100%;font-size:17px}input::placeholder
 .card{background:var(--ink);color:#3b0a22;border-radius:22px;padding:22px 20px;font-size:20px;font-weight:600;line-height:1.3}
 .card b{display:block;font-size:15px;color:#a8202a;margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.lang{display:flex;justify-content:center;gap:8px}.lang button[aria-pressed=true]{background:var(--ice);color:#2a0410}
 </style></head><body>
 <svg id="sky" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0619"/><stop offset="1" stop-color="#8a1f3d"/></linearGradient></defs>
@@ -60,24 +61,30 @@ input,select{background:var(--deep);width:100%;font-size:17px}input::placeholder
 <main>
 <header><span id="count"></span><button id="snd" aria-pressed="true">Lyd til</button></header>
 <section id="setup"><svg class="rocket" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/></svg>
-<h1>Lunten brænder</h1><p>Sig et svar, tryk Videre, og ræk telefonen til den næste. Den, der sidder med raketten, når den springer, mister liv.</p>
-<div id="names"></div><button id="add">Tilføj spiller</button>
-<label for="len">Luntens længde<select id="len"><option value="0">Kort: 12 til 25 sekunder</option><option value="1" selected>Mellem: 20 til 45 sekunder</option><option value="2">Lang: 35 til 70 sekunder</option></select></label>
-<div class="end"><button class="go" id="start">Start legen</button></div></section>
+<div class="lang" role="group" aria-label="Sprog / Taal"><button id="da" lang="da">Dansk</button><button id="nl" lang="nl">Nederlands</button></div>
+<h1 data-t="title">Lunten brænder</h1><p data-t="intro">Sig et svar, tryk Videre, og ræk telefonen til den næste. Den, der sidder med raketten, når den springer, mister liv.</p>
+<div id="names"></div><button id="add" data-t="add">Tilføj spiller</button>
+<label for="len"><span data-t="len">Luntens længde</span><select id="len"><option value="0" data-t="o0">Kort: 12 til 25 sekunder</option><option value="1" selected data-t="o1">Mellem: 20 til 45 sekunder</option><option value="2" data-t="o2">Lang: 35 til 70 sekunder</option></select></label>
+<div class="end"><button class="go" id="start" data-t="start">Start legen</button></div></section>
 <section id="ready" hidden><svg class="rocket" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/></svg>
-<div><p>Giv telefonen til</p><p class="name" id="who"></p></div><ul id="score"></ul>
-<div class="end"><button class="go" id="light">Tænd lunten</button><div class="two"><button class="plain" id="undo">Fortryd sidste</button><button class="plain" id="quit">Stop legen</button></div></div></section>
+<div><p data-t="give">Giv telefonen til</p><p class="name" id="who"></p></div><ul id="score"></ul>
+<div class="end"><button class="go" id="light" data-t="light">Tænd lunten</button><div class="two"><button class="plain" id="undo" data-t="undo">Fortryd sidste</button><button class="plain" id="quit" data-t="quit">Stop legen</button></div></div></section>
 <section id="burn" hidden><h2 id="cat"></h2><svg class="rocket" id="rk" viewBox="0 0 200 400" aria-hidden="true"><use href="#r"/><g class="spark"><path fill="#ffe66b" d="M80 334l7 20 20-9-9 20 20 7-20 7 9 20-20-9-7 20-7-20-20 9 9-20-20-7 20-7-9-20 20 9z"/><circle cx="80" cy="372" r="9" fill="#fff"/></g></svg>
-<p class="name" id="now" aria-live="polite"></p><div class="end"><button class="go" id="pass">Videre!</button><button class="plain" id="skip">Ny kategori</button></div></section>
-<section id="boom" hidden><h1 style="margin-top:9vh">BANG!</h1><p>Raketten sprang hos</p><p class="name" id="vic"></p><p class="card"><b>Udfordring</b><span id="dare"></span></p>
-<div class="end"><button class="go" id="did">Klaret: mist 1 liv</button><button id="no">Spring over: mist 2 liv</button><button class="plain" id="other">Træk en anden udfordring</button></div></section>
-<section id="won" hidden><h1 style="margin-top:14vh">Årets nytårsmester</h1><p class="name" id="champ"></p><p class="card" id="speech"></p><div class="end"><button class="go" id="again">Spil igen</button><button id="edit">Ret spillere</button></div></section>
+<p class="name" id="now" aria-live="polite"></p><div class="end"><button class="go" id="pass" data-t="pass">Videre!</button><button class="plain" id="skip" data-t="skip">Ny kategori</button></div></section>
+<section id="boom" hidden><h1 style="margin-top:9vh" data-t="bang">BANG!</h1><p data-t="at">Raketten sprang hos</p><p class="name" id="vic"></p><p class="card"><b data-t="ch">Udfordring</b><span id="dare"></span></p>
+<div class="end"><button class="go" id="did" data-t="did">Klaret: mist 1 liv</button><button id="no" data-t="no">Spring over: mist 2 liv</button><button class="plain" id="other" data-t="other">Træk en anden udfordring</button></div></section>
+<section id="won" hidden><h1 style="margin-top:14vh" data-t="win">Årets nytårsmester</h1><p class="name" id="champ"></p><p class="card" id="speech"></p><div class="end"><button class="go" id="again" data-t="again">Spil igen</button><button id="edit" data-t="edit">Ret spillere</button></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const CATS=['Ting på et nytårsbord','Nytårsforsætter, ingen holder','Noget, der siger bang','Ting, man fortryder 1. januar','Danske byer','Noget, der glimter','Ting i en dansk kagebod','Kendte danskere','Noget, man råber kl. 00','Desserter','Ting, der er røde','Lande i Europa','Undskyldninger for at gå tidligt hjem','Noget, man taber bag sofaen','Danske sange','Ting, der lugter','Noget, man gør i badet','Film, alle har set','Dyr, der er bange for fyrværkeri','Ting, man låner og aldrig giver tilbage','Pizzafyld','Noget i en håndtaske','Ord, der rimer på hat','Drengenavne med M','Pigenavne med A','Sportsgrene','Ting, der er dyrere end sidste år','Noget, din mor altid siger','Superhelte','Ting, man ikke må sige til en svigermor','Slik','Noget, der er koldt','Danske øer','Ting, man glemmer at pakke','Lyde, en bil kan lave','Tv-programmer','Ting med hjul','Grøntsager','Noget, man kan danse til','Ting, der sker i 2027 (gæt løs)'];
 const DARES=['Hold en nytårstale på 20 sekunder som dronning eller konge.','Tal med sportskommentator-stemme, indtil raketten springer igen.','Efterlign en raket fra lunte til brag. Med lyd.','Giv alle ved bordet et ærligt kompliment.','Syng omkvædet af en sang. De andre vælger hvilken.','Fortæl årets pinligste øjeblik.','Dans i 15 sekunder uden musik.','Lav et nytårsforsæt til personen til venstre for dig.','Vis dit bedste selfie-ansigt, og hold det i 10 sekunder.','Sig alfabetet baglæns fra J.','Lad de andre stille dig ét spørgsmål. Svar ærligt.','Hop ned fra en usynlig stol, som om klokken lige slog 12.','Efterlign en ved bordet, til nogen gætter hvem.','Spå, hvordan 2027 går for personen til højre for dig.','Find på et rim om værten.','Tal kun i spørgsmål, indtil næste runde slutter.','Vis det sidste billede på din telefon, eller beskriv det.','Sælg din serviet til bordet, som var den luksus.','Gå catwalk hen til døren og tilbage.','Fortæl en vittighed. Griner ingen, så fortæl en til.','Nævn tre ting, du er stolt af fra 2026.','Hvisk alt, du siger, indtil raketten springer igen.','Lav en tryllekunst. Den behøver ikke virke.','Gør et dyr efter, som de andre vælger.','Hent et glas vand til den, der ønsker det.','Skål for noget helt almindeligt i dette rum.'];
 const SPEECH=['Må dit nye år have lang lunte og korte køer.','Ingen fingre brændt, kun de andres stolthed.','Titlen gælder, til klokken slår 12 næste år.'];
+const CATN=["Dingen op een nieuwjaarstafel", "Goede voornemens die niemand volhoudt", "Iets dat knalt", "Dingen waar je op 1 januari spijt van hebt", "Nederlandse steden", "Iets dat glinstert", "Dingen bij de bakker", "Bekende Nederlanders", "Iets dat je om 12 uur roept", "Toetjes", "Dingen die rood zijn", "Landen in Europa", "Smoesjes om vroeg naar huis te gaan", "Iets dat achter de bank valt", "Nederlandse liedjes", "Dingen die stinken", "Iets dat je onder de douche doet", "Films die iedereen heeft gezien", "Dieren die bang zijn voor vuurwerk", "Dingen die je leent en nooit teruggeeft", "Pizzabeleg", "Iets in een handtas", "Woorden die rijmen op hoed", "Jongensnamen met een M", "Meisjesnamen met een A", "Sporten", "Dingen die duurder zijn dan vorig jaar", "Iets dat je moeder altijd zegt", "Superhelden", "Dingen die je niet tegen een schoonmoeder zegt", "Snoep", "Iets dat koud is", "Eilanden", "Dingen die je vergeet in te pakken", "Geluiden die een auto kan maken", "Tv-programma’s", "Dingen met wielen", "Groenten", "Iets waarop je kunt dansen", "Dingen die in 2027 gebeuren (gok maar)"];
+const DARN=["Houd 20 seconden een nieuwjaarstoespraak als koning of koningin.", "Praat als een sportcommentator tot de vuurpijl weer knalt.", "Doe een vuurpijl na, van lont tot knal. Met geluid.", "Geef iedereen aan tafel een eerlijk compliment.", "Zing het refrein van een liedje. De anderen kiezen welk.", "Vertel je gênantste moment van dit jaar.", "Dans 15 seconden zonder muziek.", "Bedenk een goed voornemen voor de persoon links van je.", "Laat je beste selfiegezicht zien en houd het 10 seconden vol.", "Zeg het alfabet achterstevoren vanaf de J.", "Laat de anderen je één vraag stellen. Antwoord eerlijk.", "Spring van een onzichtbare stoel, alsof het net 12 uur is.", "Doe iemand aan tafel na tot iemand raadt wie het is.", "Voorspel hoe 2027 wordt voor de persoon rechts van je.", "Verzin een rijmpje over de gastheer of gastvrouw.", "Praat alleen in vragen tot de volgende ronde voorbij is.", "Laat de laatste foto op je telefoon zien, of beschrijf hem.", "Verkoop je servet aan de tafel alsof het een luxeartikel is.", "Loop als een model naar de deur en terug.", "Vertel een mop. Lacht niemand? Vertel er dan nog een.", "Noem drie dingen uit 2026 waar je trots op bent.", "Fluister alles wat je zegt tot de vuurpijl weer knalt.", "Doe een goocheltruc. Hij hoeft niet te lukken.", "Doe een dier na dat de anderen kiezen.", "Haal een glas water voor wie dat wil.", "Proost op iets heel gewoons in deze kamer."];
+const XX={da:{title:'Lunten brænder',intro:'Sig et svar, tryk Videre, og ræk telefonen til den næste. Den, der sidder med raketten, når den springer, mister liv.',add:'Tilføj spiller',len:'Luntens længde',o0:'Kort: 12 til 25 sekunder',o1:'Mellem: 20 til 45 sekunder',o2:'Lang: 35 til 70 sekunder',start:'Start legen',give:'Giv telefonen til',light:'Tænd lunten',undo:'Fortryd sidste',quit:'Stop legen',pass:'Videre!',skip:'Ny kategori',bang:'BANG!',at:'Raketten sprang hos',ch:'Udfordring',did:'Klaret: mist 1 liv',no:'Spring over: mist 2 liv',other:'Træk en anden udfordring',win:'Årets nytårsmester',again:'Spil igen',edit:'Ret spillere',pl:'Spiller',on:'Lyd til',off:'Lyd fra',nm:'Navn på spiller',rm:'Fjern spiller',lv:'liv',hny:'Godt nytår',days:'dage til nytår',to:'til nytår'},
+nl:{title:'De lont brandt',intro:'Geef een antwoord, druk op Verder en geef de telefoon door. Wie de vuurpijl vasthoudt als hij knalt, verliest levens.',add:'Speler toevoegen',len:'Lengte van de lont',o0:'Kort: 12 tot 25 seconden',o1:'Middel: 20 tot 45 seconden',o2:'Lang: 35 tot 70 seconden',start:'Start het spel',give:'Geef de telefoon aan',light:'Steek de lont aan',undo:'Laatste ongedaan maken',quit:'Stop het spel',pass:'Verder!',skip:'Nieuwe categorie',bang:'KNAL!',at:'De vuurpijl knalde bij',ch:'Opdracht',did:'Gedaan: verlies 1 leven',no:'Overslaan: verlies 2 levens',other:'Trek een andere opdracht',win:'Nieuwjaarskampioen',again:'Speel opnieuw',edit:'Spelers wijzigen',pl:'Speler',on:'Geluid aan',off:'Geluid uit',nm:'Naam van speler',rm:'Verwijder speler',lv:'levens',hny:'Gelukkig nieuwjaar',days:'dagen tot nieuwjaar',to:'tot nieuwjaar'}};
+let X=XX.da;const CC={da:CATS,nl:CATN},DD={da:DARES,nl:DARN},SS={da:SPEECH,nl:['Moge je nieuwe jaar een lange lont en korte rijen hebben.','Geen vingers verbrand, alleen de trots van de anderen.','De titel geldt tot de klok volgend jaar 12 uur slaat.']};
 const LEN=[[12,25],[20,45],[35,70]];
 let S={s:'setup',names:['','','',''],len:1,snd:true,p:[],cur:0,cat:'',dare:'',prev:null,bag:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('lunte')||'{}'))}catch{}
@@ -95,37 +102,39 @@ for(let k=0;k<n;k++){const x=rnd(.12,.88)*w,y=rnd(.08,.5)*h,c=C[k%5],m=rnd(3,6.5
 if(calm){bits.forEach(b=>{b.x+=b.vx*16;b.y+=b.vy*16;b.l=.8});paint();bits=[];setTimeout(()=>cx.clearRect(0,0,w,h),1500)}else if(!raf)raf=requestAnimationFrame(fly)}
 function paint(){cx.clearRect(0,0,cv.width,cv.height);cx.lineWidth=3;cx.lineCap='round';for(const b of bits)if(b.d<=0){cx.globalAlpha=Math.max(0,b.l);cx.strokeStyle=b.c;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-b.vx*3,b.y-b.vy*3);cx.stroke()}cx.globalAlpha=1}
 function fly(){for(const b of bits){if(b.d>0){b.d--;continue}b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.06;b.l-=.014}bits=bits.filter(b=>b.l>0);paint();raf=bits.length?requestAnimationFrame(fly):0}
-function names(){const box=$('names');box.replaceChildren(...S.names.map((n,i)=>{const r=document.createElement('div');r.className='row';const e=document.createElement('input'),x=document.createElement('button');e.id='n'+i;e.value=n;e.maxLength=18;e.placeholder='Spiller '+(i+1);e.setAttribute('aria-label','Navn på spiller '+(i+1));e.autocomplete='off';e.oninput=()=>{S.names[i]=e.value;save()};x.textContent='×';x.setAttribute('aria-label','Fjern spiller '+(i+1));x.disabled=S.names.length<3;x.onclick=()=>{S.names.splice(i,1);names();save()};r.append(e,x);return r}));$('add').disabled=S.names.length>11}
+function names(){const box=$('names');box.replaceChildren(...S.names.map((n,i)=>{const r=document.createElement('div');r.className='row';const e=document.createElement('input'),x=document.createElement('button');e.id='n'+i;e.value=n;e.maxLength=18;e.placeholder=X.pl+' '+(i+1);e.setAttribute('aria-label',X.nm+' '+(i+1));e.autocomplete='off';e.oninput=()=>{S.names[i]=e.value;save()};x.textContent='×';x.setAttribute('aria-label',X.rm+' '+(i+1));x.disabled=S.names.length<3;x.onclick=()=>{S.names.splice(i,1);names();save()};r.append(e,x);return r}));$('add').disabled=S.names.length>11}
 function show(s){S.s=s;for(const i of ['setup','ready','burn','boom','won'])$(i).hidden=i!=s;
-$('snd').textContent=S.snd?'Lyd til':'Lyd fra';$('snd').setAttribute('aria-pressed',S.snd);
+$('snd').textContent=S.snd?X.on:X.off;$('snd').setAttribute('aria-pressed',S.snd);
 if(s=='setup'){names();$('len').value=S.len}
-if(s=='ready'){$('who').textContent=nm(S.cur);$('undo').disabled=!S.prev;$('score').replaceChildren(...S.p.map(p=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=p.n;if(p.l<1)a.className='out';l.append(a);l.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 66 20" role="img" aria-label="${p.l} liv">${[0,1,2].map(i=>`<use href="#s" x="${i*23}" width="20" height="20" fill="${i<p.l?'#ffe66b':'#5a1733'}"/>`).join('')}</svg>`);return l}))}
+if(s=='ready'){$('who').textContent=nm(S.cur);$('undo').disabled=!S.prev;$('score').replaceChildren(...S.p.map(p=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=p.n;if(p.l<1)a.className='out';l.append(a);l.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 66 20" role="img" aria-label="${p.l} ${X.lv}">${[0,1,2].map(i=>`<use href="#s" x="${i*23}" width="20" height="20" fill="${i<p.l?'#ffe66b':'#5a1733'}"/>`).join('')}</svg>`);return l}))}
 if(s=='burn'){$('cat').textContent=S.cat;$('now').textContent=nm(S.cur)}
 if(s=='boom'){$('vic').textContent=nm(S.cur);$('dare').textContent=S.dare}
 if(s=='won'){$('champ').textContent=S.p.find(p=>p.l>0).n;$('speech').textContent=S.speech}
 $('rk').classList.toggle('lit',s=='burn');scrollTo(0,0);save()}
-function begin(){S.p=S.names.map((n,i)=>({n:n.trim()||'Spiller '+(i+1),l:3}));S.cur=Math.floor(Math.random()*S.p.length);S.prev=null;show('ready')}
+function begin(){S.p=S.names.map((n,i)=>({n:n.trim()||X.pl+' '+(i+1),l:3}));S.cur=Math.floor(Math.random()*S.p.length);S.prev=null;show('ready')}
 function tick(){if(S.s!='burn')return;const t=performance.now(),d=Math.min(.3,(t-last)/1000);last=t;left-=d;tickAt-=d;
-if(left<=0){S.dare=draw('d',DARES);show('boom');for(const i of ['did','no','other'])$(i).disabled=true;setTimeout(()=>{for(const i of ['did','no','other'])$(i).disabled=false},1000);bang();burst(4);try{navigator.vibrate?.(500)}catch{}return}
+if(left<=0){S.dare=draw('d',DD[S.lang]);show('boom');for(const i of ['did','no','other'])$(i).disabled=true;setTimeout(()=>{for(const i of ['did','no','other'])$(i).disabled=false},1000);bang();burst(4);try{navigator.vibrate?.(500)}catch{}return}
 if(tickAt<=0){const k=left/total;tickAt=k>.5?.8:k>.2?.5:.28;beep(k>.2?620:820,.06,.07);$('rk').style.setProperty('--sp',(.12+k*.3).toFixed(2)+'s')}
 setTimeout(tick,50)}
-function lose(n){S.prev={p:S.p.map(x=>({...x})),cur:S.cur};S.p[S.cur].l=Math.max(0,S.p[S.cur].l-n);if(alive()<2){S.speech=SPEECH[Math.floor(Math.random()*3)];show('won');bang();burst(9);return}if(S.p[S.cur].l<1)S.cur=next(S.cur);show('ready')}
-$('snd').onclick=()=>{S.snd=!S.snd;audio();$('snd').textContent=S.snd?'Lyd til':'Lyd fra';$('snd').setAttribute('aria-pressed',S.snd);save()};
+function lose(n){S.prev={p:S.p.map(x=>({...x})),cur:S.cur};S.p[S.cur].l=Math.max(0,S.p[S.cur].l-n);if(alive()<2){S.speech=SS[S.lang][Math.floor(Math.random()*3)];show('won');bang();burst(9);return}if(S.p[S.cur].l<1)S.cur=next(S.cur);show('ready')}
+$('snd').onclick=()=>{S.snd=!S.snd;audio();$('snd').textContent=S.snd?X.on:X.off;$('snd').setAttribute('aria-pressed',S.snd);save()};
 $('add').onclick=()=>{S.names.push('');names();save();$('n'+(S.names.length-1)).focus()};
 $('len').onchange=e=>{S.len=+e.target.value;save()};
 $('start').onclick=$('again').onclick=()=>{audio();begin()};
-$('light').onclick=()=>{audio();S.cat=draw('c',CATS);const[a,b]=LEN[S.len];left=total=rnd(a,b);last=performance.now();tickAt=0;tapAt=last;show('burn');tick()};
+$('light').onclick=()=>{audio();S.cat=draw('c',CC[S.lang]);const[a,b]=LEN[S.len];left=total=rnd(a,b);last=performance.now();tickAt=0;tapAt=last;show('burn');tick()};
 $('pass').onclick=()=>{const t=performance.now();if(t-tapAt<450)return;tapAt=t;S.cur=next(S.cur);$('now').textContent=nm(S.cur);beep(1100,.09,.08);save()};
-$('skip').onclick=()=>{S.cat=draw('c',CATS);$('cat').textContent=S.cat;save()};
-$('did').onclick=()=>lose(1);$('no').onclick=()=>lose(2);$('other').onclick=()=>{S.dare=draw('d',DARES);$('dare').textContent=S.dare;save()};
+$('skip').onclick=()=>{S.cat=draw('c',CC[S.lang]);$('cat').textContent=S.cat;save()};
+$('did').onclick=()=>lose(1);$('no').onclick=()=>lose(2);$('other').onclick=()=>{S.dare=draw('d',DD[S.lang]);$('dare').textContent=S.dare;save()};
 $('undo').onclick=()=>{if(S.prev){S.p=S.prev.p;S.cur=S.prev.cur;S.prev=null;show('ready')}};
 $('quit').onclick=$('edit').onclick=()=>show('setup');
 let year=new Date().getFullYear();
 function clock(){const n=new Date(),y=n.getFullYear();if(y>year){year=y;if(S.s!='burn'){audio();bang();burst(12)}}
-let t;if(n.getMonth()==0&&n.getDate()==1)t='Godt nytår '+y+'!';else{const s=Math.ceil((new Date(y+1,0,1)-n)/1000),h=Math.floor(s/3600),p=v=>String(v).padStart(2,'0');t=h>48?Math.floor(h/24)+' dage til nytår':h+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+' til nytår'}$('count').textContent=t}
-clock();setInterval(clock,1000);
+let t;if(n.getMonth()==0&&n.getDate()==1)t=X.hny+' '+y+'!';else{const s=Math.ceil((new Date(y+1,0,1)-n)/1000),h=Math.floor(s/3600),p=v=>String(v).padStart(2,'0');t=h>48?Math.floor(h/24)+' '+X.days:h+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+' '+X.to}$('count').textContent=t}
+function lang(l){S.lang=l;X=XX[l];document.documentElement.lang=l;document.title=X.title;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=X[e.dataset.t]);for(const i of ['da','nl'])$(i).setAttribute('aria-pressed',i==l);clock()}
+for(const i of ['da','nl'])$(i).onclick=()=>{lang(i);show(S.s)};
+setInterval(clock,1000);
 $('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${i*197%800}" cy="${i*131%640}" r="${1+i%3*.7}"/>`).join('');
 $('win').innerHTML=[[60,905],[80,905],[190,890],[330,905],[420,880],[560,915],[650,900],[730,895]].map(([x,y])=>`<path d="M${x} ${y}h11v16h-11z"/>`).join('');
-const boot=d=>{if(d&&d.s)Object.assign(S,d);show(S.s=='burn'?'ready':S.s)};
+const boot=d=>{if(d&&d.s)Object.assign(S,d);lang(XX[S.lang]?S.lang:/^nl/i.test(navigator.language)?'nl':'da');show(S.s=='burn'?'ready':S.s)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }</script></body></html>
